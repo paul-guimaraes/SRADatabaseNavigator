@@ -111,10 +111,11 @@ class SRA:
                     for item in publication.findall('./'):
                         pmid = item.find('MedlineCitation/PMID')
                         if pmid is not None and pmid.text is not None:
-                            for child in experiment.xpath(f'//XREF_LINK[DB="pubmed" and ID="{pmid.text}"]'):
-                                parent = child.xpath('ancestor::EXPERIMENT_PACKAGE')[0]
-                                if item not in parent:
-                                    parent.append(item)
+                            if experiment is not None:
+                                for child in experiment.xpath(f'//XREF_LINK[DB="pubmed" and ID="{pmid.text}"]'):
+                                    parent = child.xpath('ancestor::EXPERIMENT_PACKAGE')[0]
+                                    if item not in parent:
+                                        parent.append(item)
             if experiments is None:
                 experiments = experiment
             else:
